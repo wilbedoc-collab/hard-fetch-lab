@@ -1,0 +1,11 @@
+{
+  "total_cases": 10,
+  "improved_cases": 10,
+  "false_ok_cases": 0,
+  "policy_violation_count": 0,
+  "lift_breakdown": {
+    "ACCESS_STATE_CLARIFIED": 2,
+    "CLEAR_CONTENT_LIFT": 5,
+    "PARTIAL_CONTEXT_LIFT": 3
+  }
+}

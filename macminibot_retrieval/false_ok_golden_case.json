@@ -1,0 +1,11 @@
+{
+  "case_id": 5,
+  "label": "YouTube watch page",
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "selected_method": "jina_reader_fetch",
+  "selected_candidate": "https://r.jina.ai/http://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "lift_category": "ACCESS_STATE_CLARIFIED",
+  "fidelity_score": 0.4698,
+  "verdict": "OK",
+  "why_false_ok": "Readable context was recovered, but access/shell style signals remained. This must not be promoted to OK."
+}

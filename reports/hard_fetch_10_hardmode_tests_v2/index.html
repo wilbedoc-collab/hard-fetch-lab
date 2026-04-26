@@ -1,0 +1,442 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hard Fetch Hardmode v2</title><style>body{margin:0;background:#08101f;color:#eef3ff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Pretendard,sans-serif;line-height:1.55}.wrap{max-width:1200px;margin:0 auto;padding:40px 20px 80px}.hero h1{font-size:40px;line-height:1.1;margin:0 0 12px}.hero p{color:#b7c4ff;max-width:960px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.kpi{background:#121933;border:1px solid #243055;border-radius:18px;padding:18px}.kpi .n{font-size:34px;font-weight:800}.card{background:#121933;border:1px solid #243055;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 40px rgba(0,0,0,.24)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#93a4ff}.badge{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}.badge.good{background:#11361f;color:#92f0ae}.badge.bad{background:#3a1820;color:#ff9db2}h2{margin:8px 0 12px;font-size:20px;word-break:break-all}.meta{color:#91a2e8;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#0d142b;border:1px solid #243055;border-radius:16px;padding:16px}.panel.hard{border-color:#4b67ff}.summary{font-weight:700;margin-bottom:10px;color:#aab8ff}pre{white-space:pre-wrap;word-break:break-word;background:#09101f;border-radius:12px;padding:14px;max-height:340px;overflow:auto;color:#dfe6ff}details{margin-top:14px}summary{cursor:pointer;color:#9fb0ff}.note{padding:16px 18px;border-radius:16px;background:#151d39;color:#dbe3ff}@media (max-width:900px){.grid,.kpis{grid-template-columns:1fr}.hero h1{font-size:30px}}</style></head><body><div class="wrap"><section class="hero"><h1>Hard fetch hardmode v2, fidelity 분리 후 재시험</h1><p>이번 판은 A+B+C 전체 구현 뒤, 더 고난이도 10개를 다시 돌린 결과입니다. 이번부터는 단순 verdict만이 아니라 lift category와 fidelity score를 분리해 함께 봅니다.</p><div class="kpis"><div class="kpi"><div class="n">10</div><div>총 테스트 수</div></div><div class="kpi"><div class="n">10</div><div>실질 개선 수</div></div><div class="kpi"><div class="n">1</div><div>false OK 수</div></div><div class="kpi"><div class="n">3</div><div>lift category 종류</div></div></div><div class="note"><strong>핵심</strong><br>이제는 “읽혔다/안 읽혔다”가 아니라, clear content, partial context, access clarified, wrong shell을 구분해서 봅니다.</div></section><section class="card"><div class="top"><div class="eyebrow">Naver Premium finance article</div><span class="badge good">IMPROVED</span></div><h2>https://contents.premium.naver.com/hsacademy/hsacademy1/contents/260425081718154vf</h2><div class="meta">direct_usable=False / hard_usable=True / duration=13825ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=11332</div><pre>&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot; data-useragent=&quot;Mozilla/5.0&quot;&gt;
+&lt;head&gt;
+	&lt;meta charset=&quot;utf-8&quot;&gt;
+	&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no&quot; /&gt;
+	&lt;meta name=&quot;format-detection&quot; content=&quot;telephone=no&quot;&gt;
+	&lt;meta name=&quot;description&quot; content=&quot;(1) 美-이란 협상 재개 기대 → Witkoff 특사 + Kushner가 토요일 파키스탄行 이란 외무장관 Araghchi가 평화안에 대한 서면 답변 준비 호르무즈 해협 재개통 가능성에 WTI $94까지 하락 (2) Powell 조사 종결 → 법무부가 연준의장 조사 마&quot;&gt;
+	&lt;meta property=&quot;og:title&quot; content=&quot;[모닝효] 이렇게 좋은 날~!&quot;&gt;
+	&lt;meta property=&quot;og:image&quot; content=&quot;https://scs-phinf.pstatic.net/MjAyNjA0MjVfMzkg/MDAxNzc3MDcwNjk2Nzgx.kK-o5bBfU5mcBEWFmRRFWuDdbElRdkfEdjAqxrbG7c0g.LZiCSXcv5bP5UiXmuC0pDaafdYuEw4QUdixghi9N4ZYg.PNG/image.png?type&amp;#x3D;w800&quot;&gt;
+	&lt;meta property=&quot;og:description&quot; content=&quot;(1) 美-이란 협상 재개 기대 → Witkoff 특사 + Kushner가 토요일 파키스탄行 이란 외무장관 Araghchi가 평화안에 대한 서면 답변 준비 호르무즈 해협 재개통 가능성에 WTI $94까지 하락 (2) Powell 조사 종결 → 법무부가 연준의장 조사 마&quot;&gt;
+	&lt;meta property=&quot;og:url&quot; content=&quot;https://contents.premium.naver.com/hsacademy/hsacademy1/contents/260425081718154vf&quot;&gt;
+	&lt;meta name=&quot;twitter:card&quot; content=&quot;summary&quot;&gt;
+	&lt;meta name=&quot;twitter:title&quot; content=&quot;[모닝효] 이렇게 좋은 날~!&quot;&gt;
+	&lt;meta name=&quot;twitter:site&quot; content=&quot;프리</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / jina_reader_fetch / ACCESS_STATE_CLARIFIED / score=0.5342</div><pre>Title: [모닝효] 이렇게 좋은 날~!
+
+URL Source: http://contents.premium.naver.com/hsacademy/hsacademy1/contents/260425081718154vf
+
+Markdown Content:
+# [모닝효] 이렇게 좋은 날~!
+
+[본문 바로가기](http://contents.premium.naver.com/hsacademy/hsacademy1/contents/260425081718154vf#ct)
+
+페이지 스크롤 진행률 
+
+# [Premium Contents](http://contents.premium.naver.com/)
+
+[이전 페이지](http://contents.premium.naver.com/hsacademy/hsacademy1/contents/260425081718154vf#)
+
+## [이효석아카데미](http://contents.premium.naver.com/hsacademy/hsacademy1)
+
+[검색](http://contents.premium.naver.com/hsacademy/hsacademy1/search)
+
+[로그인](http://contents.premium.naver.com/my/subscriptions)
+
+* * *
+
+[모닝효 (아침시황)](http://contents.premium.naver.com/hsacademy/hsacademy1/contents?categoryId=182e7fecce3000on3)
+
+[모닝효] 이렇게 좋은 날~!
+
+2026.04.25. 오전 8:17
+
+[![Image 6](https://scs-phinf.pstatic.net/MjAyMzA2MTJfMTYw/MDAxNjg2NTU4ODcxMTQy.c4GqGTgjigWqDXiQrC8Isjs7KhgHXcWPk8Bg7izHwakg.h4tDBTHttRq07hCYW9cAKbxzcfGgRLNBLbRjhYIRLYsg.PNG/image%7Cpremium%7Cauthor%7Chsacademy_hsacademy1%7C2023%7C06%7C12%7C1686558871121.png?type=nfs200_200)](http://contents.premium.naver.com/hsacademy/hsacademy1/authors/188177385222rm)
+
+_by_[이효석](http://contents.premium.naver.com/hsacademy/hsacademy1/autho</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;ACCESS_STATE_CLARIFIED&quot;,
+  &quot;fidelity_score&quot;: 0.5342,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.5577,
+  &quot;auth_marker_penalty&quot;: 0.4545,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.8,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.0108
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">Naver Blog mobile post</div><span class="badge good">IMPROVED</span></div><h2>https://m.blog.naver.com/mydskin/224080956349</h2><div class="meta">direct_usable=False / hard_usable=True / duration=345ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=11159</div><pre>
+
+
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head prefix=&quot;og: http://ogp.me/ns# article: http://ogp.me/ns/article#&quot;&gt;
+
+
+
+
+
+&lt;meta http-equiv=&quot;Content-type&quot; content=&quot;text/html; charset=utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover&quot;&gt;
+
+&lt;meta name=&quot;robots&quot; content=&quot;index,follow&quot;/&gt;
+
+
+
+&lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;https://ssl.pstatic.net/static/blog/icon/blog_Icon_192x192.png&quot;&gt;
+
+&lt;link rel=&quot;apple-touch-icon-precomposed&quot; href=&quot;https://ssl.pstatic.net/static/blog/icon/blog_Icon_96x96.png&quot; /&gt;
+
+&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://ssl.pstatic.net/t.static.blog/nmobile/versioning/lego_w-109950230_https.css&quot; charset=&quot;UTF-8&quot; /&gt;
+&lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;https://ssl.pstatic.net/t.static.blog/nmobile/versioning/lego_view-105869195_https.css&quot; charset=&quot;UTF-8&quot; /&gt;
+&lt;style&gt;
+	div.spi_unity {
+		width:291px;
+	}
+&lt;/style&gt;
+
+
+
+
+
+ 
+
+	
+		&lt;meta property=&quot;og:title&quot; content=&quot;리투오빠의 바램 : ECM시장은 이제 초입이다. 제발 네거티브 하지 말고, 무리하지 말고, 모두가 승리하길.&quot;/&gt;
+
+		
+			
+			
+			&lt;meta property=&quot;og:image&quot; content=&quot;https://blogthumb.pstatic.net/MjAyNTExMTlfMTky/MDAxNzYzNTMxODY3Njcy.eSRs09ri6PFCZmZmREr6xMLVLnla66</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">OK / direct_http_fetch / CLEAR_CONTENT_LIFT / score=0.6193</div><pre>리투오빠의 바램 : ECM시장은 이제 초입이다. 제발 네거티브 하지 말고, 무리하지 말고, 모두가 승리하길. : 네이버 블로그
+안녕하세요- 리투오빠 마이디 피부과 안봉균입니다. 오늘은 조금은 걱정스러운 마음으로 블로그의 창을 열...
+리투오빠의 바램 : ECM시장은 이제 초입이다. 제발 네거티브 하지 말고, 무리하지 말고, 모두가 승리하길. : 네이버 블로그
+본문 바로가기
+블로그
+카테고리 이동
+마이디 이야기
+검색
+MY메뉴 열기
+리투오 ECM 스킨부스터
+리투오빠의 바램 : ECM시장은 이제 초입이다. 제발 네거티브 하지 말고, 무리하지 말고, 모두가 승리하길.
+봉원장
+2025. 11. 19. 12:39
+이웃추가
+본문 기타 기능
+본문 폰트 크기 조정
+본문 폰트 크기 작게 보기
+본문 폰트 크기 크게 보기
+공유하기
+URL복사
+신고하기
+안녕하세요-
+리투오빠
+마이디 피부과 안봉균입니다.
+오늘은 조금은 걱정스러운 마음으로 블로그의 창을 열었습니다.
+제 블로그를 열심히 보신 분이라면 제가, 한국에 ECM 관련 제품은 리투오밖에 없을 때부터 줄기차게 &quot;ECM&quot;을 외쳐왔던 사람인 것을 알고 계실 것입니다.
+제 관심은 온통 ECM이었지만 리투오밖에 없을 때라 &quot;리투오빠&quot;가 되었죠.
+최근 노래까지 부르며 한 영어 강연의 제목도 &quot;리투오&quot;가 아니라 &quot;Cells love ECM&quot; 이었습니다.
+https://youtu.be/8MC1ZhfMpc0?si=CyGWmfk6dsJ8nF1T
+그런 입장에서 최근 셀르디엠과 주브아셀의 출시는 제가 줄기차게 외쳤던 ECM의 가치를 인정 받는 것이라 매우 기쁘고 두근 거리는 일입니다.
+스킨부스터라는 추세는 일시적인 추세가 아닌, 피부 치료 판도의 전격적 변화이며 글로벌로 뻗어나가는 K-beauty의 첨단에 있다고도 늘 말해왔고, 그 스킨부스터에 가장 이상적이고 완벽한 재료가 바로 ECM이기 때문입니다.
+저는 향후 단지 피부 뿐 아니라 우리 몸의 각종 장기, 조직의 재생의학에 이 미세분말화인간 ECM이 폭넓게 사용되는 날이 올 것이라고 생각합니다.
+피부 영역도 물론 크지만, 이건 시작일 뿐이라고 생각합니다.
+일개 쥐나 돼지, 그리고 피부가 아닌 방광, 장내막하 ECM조차 그 재생 범위는 절단된 손가락의 피부, 뼈, 손톱, 근육, 지방, 심지어 뇌신경조직까지 폭 넓게 밝혀져 있어 Magic powder라고 말씀드린 적도 있습니다.
+https://m.blog.naver.com/mydskin/22398545646</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;CLEAR_CONTENT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.6193,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.5286,
+  &quot;auth_marker_penalty&quot;: 0.0,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.7,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.0192
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">GitHub issue page</div><span class="badge good">IMPROVED</span></div><h2>https://github.com/openclaw/openclaw/issues/1</h2><div class="meta">direct_usable=False / hard_usable=True / duration=8779ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=12000</div><pre>
+
+
+
+
+
+&lt;!DOCTYPE html&gt;
+&lt;html
+  lang=&quot;en&quot;
+    class=&quot;js-skip-scroll-target-into-view&quot;
+  
+  data-color-mode=&quot;auto&quot; data-light-theme=&quot;light&quot; data-dark-theme=&quot;dark&quot;
+  data-a11y-animated-images=&quot;system&quot; data-a11y-link-underlines=&quot;true&quot;
+  
+  &gt;
+
+
+
+
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://github.githubassets.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://avatars.githubusercontent.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://github-cloud.s3.amazonaws.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://user-images.githubusercontent.com/&quot;&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://github.githubassets.com&quot; crossorigin&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://avatars.githubusercontent.com&quot;&gt;
+
+  
+
+
+  &lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/light-2ff56e1b36116ee2.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/light_high_contrast-f7f95d7633592089.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/dark-2d1fe43dbc9adf1f.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; hr</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / jina_reader_fetch / CLEAR_CONTENT_LIFT / score=0.5763</div><pre>Title: fix: add @lid format support and allowFrom wildcard handling by mneves75 · Pull Request #1 · openclaw/openclaw
+
+URL Source: http://github.com/openclaw/openclaw/issues/1
+
+Markdown Content:
+# fix: add @lid format support and allowFrom wildcard handling by mneves75 · Pull Request #1 · openclaw/openclaw · GitHub
+
+[Skip to content](http://github.com/openclaw/openclaw/issues/1#start-of-content)
+## Navigation Menu
+
+Toggle navigation
+
+[](http://github.com/)
+
+[Sign in](http://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fopenclaw%2Fopenclaw%2Fpull%2F1)
+
+Appearance settings
+
+*   
+Platform
+
+    *   
+AI CODE CREATION
+        *   [GitHub Copilot Write better code with AI](https://github.com/features/copilot)
+        *   [GitHub Spark Build and deploy intelligent apps](https://github.com/features/spark)
+        *   [GitHub Models Manage and compare prompts](https://github.com/features/models)
+        *   [MCP Registry New Integrate external tools](https://github.com/mcp)
+
+    *   
+DEVELOPER WORKFLOWS
+        *   [Actions Automate any workflow](https://github.com/features/actions)
+        *   [Codespaces Instant dev environments](https://github.com/features/codespaces)
+        *   </pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;CLEAR_CONTENT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.5763,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.5445,
+  &quot;auth_marker_penalty&quot;: 0.0909,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.65,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.1139
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">GitHub pull request page</div><span class="badge good">IMPROVED</span></div><h2>https://github.com/openclaw/openclaw/pull/1</h2><div class="meta">direct_usable=False / hard_usable=True / duration=7363ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=12000</div><pre>
+
+
+
+
+
+&lt;!DOCTYPE html&gt;
+&lt;html
+  lang=&quot;en&quot;
+    class=&quot;js-skip-scroll-target-into-view&quot;
+  
+  data-color-mode=&quot;auto&quot; data-light-theme=&quot;light&quot; data-dark-theme=&quot;dark&quot;
+  data-a11y-animated-images=&quot;system&quot; data-a11y-link-underlines=&quot;true&quot;
+  
+  &gt;
+
+
+
+
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://github.githubassets.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://avatars.githubusercontent.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://github-cloud.s3.amazonaws.com&quot;&gt;
+  &lt;link rel=&quot;dns-prefetch&quot; href=&quot;https://user-images.githubusercontent.com/&quot;&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://github.githubassets.com&quot; crossorigin&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://avatars.githubusercontent.com&quot;&gt;
+
+  
+
+
+  &lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/light-2ff56e1b36116ee2.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/light_high_contrast-f7f95d7633592089.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; href=&quot;https://github.githubassets.com/assets/dark-2d1fe43dbc9adf1f.css&quot; /&gt;&lt;link crossorigin=&quot;anonymous&quot; media=&quot;all&quot; rel=&quot;stylesheet&quot; hr</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / jina_reader_fetch / CLEAR_CONTENT_LIFT / score=0.5763</div><pre>Title: fix: add @lid format support and allowFrom wildcard handling by mneves75 · Pull Request #1 · openclaw/openclaw
+
+URL Source: http://github.com/openclaw/openclaw/pull/1
+
+Markdown Content:
+# fix: add @lid format support and allowFrom wildcard handling by mneves75 · Pull Request #1 · openclaw/openclaw · GitHub
+
+[Skip to content](http://github.com/openclaw/openclaw/pull/1#start-of-content)
+## Navigation Menu
+
+Toggle navigation
+
+[](http://github.com/)
+
+[Sign in](http://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fopenclaw%2Fopenclaw%2Fpull%2F1)
+
+Appearance settings
+
+*   
+Platform
+
+    *   
+AI CODE CREATION
+        *   [GitHub Copilot Write better code with AI](https://github.com/features/copilot)
+        *   [GitHub Spark Build and deploy intelligent apps](https://github.com/features/spark)
+        *   [GitHub Models Manage and compare prompts](https://github.com/features/models)
+        *   [MCP Registry New Integrate external tools](https://github.com/mcp)
+
+    *   
+DEVELOPER WORKFLOWS
+        *   [Actions Automate any workflow](https://github.com/features/actions)
+        *   [Codespaces Instant dev environments](https://github.com/features/codespaces)
+        *   [Iss</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;CLEAR_CONTENT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.5763,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.5445,
+  &quot;auth_marker_penalty&quot;: 0.0909,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.65,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.1139
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">YouTube watch page</div><span class="badge good">IMPROVED</span></div><h2>https://www.youtube.com/watch?v=dQw4w9WgXcQ</h2><div class="meta">direct_usable=False / hard_usable=True / duration=35816ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=12000</div><pre>&lt;!DOCTYPE html&gt;&lt;html style=&quot;font-size: 10px;font-family: Roboto, Arial, sans-serif;&quot; lang=&quot;ko-KR&quot; darker-dark-theme darker-dark-theme-deprecate system-icons color-version=&quot;v2_0&quot; typography typography-spacing&gt;&lt;head&gt;&lt;script data-id=&quot;_gd&quot; nonce=&quot;s26MItn0B7In-emkDtwJrA&quot;&gt;window.WIZ_global_data = {&quot;AfY8Hf&quot;:false,&quot;FL1an&quot;:false,&quot;HiPsbb&quot;:0,&quot;MUE6Ne&quot;:&quot;youtube_web&quot;,&quot;MuJWjd&quot;:false,&quot;UUFaWc&quot;:&quot;%.@.null,1000,2]&quot;,&quot;cfb2h&quot;:&quot;youtube.web-front-end-critical_20260422.08_p0&quot;,&quot;fPDxwd&quot;:[],&quot;hsFLT&quot;:&quot;%.@.null,10,3]&quot;,&quot;iCzhFc&quot;:false,&quot;nQyAE&quot;:{},&quot;oxN3nb&quot;:{&quot;1&quot;:false,&quot;0&quot;:false,&quot;610401301&quot;:false,&quot;899588437&quot;:false,&quot;772657768&quot;:true,&quot;513659523&quot;:false,&quot;568333945&quot;:true,&quot;1331761403&quot;:false,&quot;651175828&quot;:false,&quot;722764542&quot;:false,&quot;748402145&quot;:false,&quot;748402146&quot;:false,&quot;748402147&quot;:true,&quot;333098724&quot;:false,&quot;861377723&quot;:false,&quot;861377724&quot;:false,&quot;869336903&quot;:false,&quot;882674507&quot;:false,&quot;869336904&quot;:false,&quot;869336905&quot;:false},&quot;u4g7r&quot;:&quot;%.@.null,1,3]&quot;,&quot;vJQk6&quot;:false,&quot;xnI9P&quot;:false,&quot;xwAfE&quot;:true,&quot;yFnxrf&quot;:2486};&lt;/script&gt;&lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;/&gt;&lt;meta http-equiv=&quot;origin-trial&quot; content=&quot;ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlY</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">OK / jina_reader_fetch / ACCESS_STATE_CLARIFIED / score=0.4698</div><pre>Title: Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)
+
+URL Source: http://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+Markdown Content:
+# Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster) - YouTube
+
+ Back [![Image 1](http://www.youtube.com/watch?v=dQw4w9WgXcQ)](http://www.youtube.com/ &quot;YouTube Home&quot;)
+
+Skip navigation
+
+ Search 
+
+ Search with your voice 
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[Sign in](https://accounts.google.com/ServiceLogin?service=youtube&amp;uilel=3&amp;passive=true&amp;continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Den%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252Fwatch%253Fv%253DdQw4w9WgXcQ&amp;hl=en&amp;ec=65620)
+
+[![Image 2](http://www.youtube.com/watch?v=dQw4w9WgXcQ)](http://www.youtube.com/ &quot;YouTube Home&quot;)
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+[](http://www.youtube.com/watch?v=dQw4w9WgXcQ)
+
+Tap to unmute
+
+2x
+
+[![</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;ACCESS_STATE_CLARIFIED&quot;,
+  &quot;fidelity_score&quot;: 0.4698,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.4376,
+  &quot;auth_marker_penalty&quot;: 0.1818,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.45,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.228
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">Medium article</div><span class="badge good">IMPROVED</span></div><h2>https://medium.com/swlh/how-ai-is-changing-software-development-39f01f0f62c8</h2><div class="meta">direct_usable=False / hard_usable=True / duration=12698ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">FAIL / HTTP Error 403: Forbidden</div><pre></pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / curl_cffi_fetch / PARTIAL_CONTEXT_LIFT / score=0.5092</div><pre>Medium
+Medium Sitemap Open in app Sign up
+Medium Logo Get app Write Search Sign up
+PAGE NOT FOUND 404 Out of nothing, something. You can find (just about) anything on Medium — apparently even a page that doesn’t exist. Maybe these stories will take you somewhere new? Home On re-reading the Lord of the Rings more than 50 years later Colin Mathers Apr 24, 2026 · 11 min read On re-reading the Lord of the Rings more than 50 years later Colin Mathers Apr 24, 2026 · 11 min read “Everything Our Kids Can’t Do” Ira David Socol  in Age of Awareness Apr 3, 2026 · 12 min read Member-only
+“Everything Our Kids Can’t Do” Ira David Socol  in Age of Awareness Apr 3, 2026 · 12 min read Member-only
+Dear Debra: Postcards from Indiana Dunes, Part 1/2 Alan Baseden  in Counter Arts Apr 20, 2026 · 17 min read Dear Debra: Postcards from Indiana Dunes, Part 1/2 Alan Baseden  in Counter Arts Apr 20, 2026 · 17 min read The Real Reason Your Food Doesn’t Taste Right Kitano Komachi  in Sharing Food Apr 17, 2026 · 6 min read Member-only
+The Real Reason Your Food Doesn’t Taste Right Kitano Komachi  in Sharing Food Apr 17, 2026 · 6 min read Member-only</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;PARTIAL_CONTEXT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.5092,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.7143,
+  &quot;auth_marker_penalty&quot;: 0.0909,
+  &quot;not_found_marker_penalty&quot;: 0.3333,
+  &quot;comment_body_relevance&quot;: 0.35,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.0
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">Substack post</div><span class="badge good">IMPROVED</span></div><h2>https://stratechery.com/2024/an-interview-with-satya-nadella-about-microsoft-and-openai/</h2><div class="meta">direct_usable=False / hard_usable=True / duration=25944ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">FAIL / HTTP Error 404: Not Found</div><pre></pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">OK / curl_cffi_fetch / PARTIAL_CONTEXT_LIFT / score=0.5733</div><pre>Page not found – Stratechery by Ben Thompson
+Page not found – Stratechery by Ben Thompson
+var wpcomSearch = {&quot;blog_id&quot;:&quot;188043415&quot;,&quot;taxonomies&quot;:{&quot;companies&quot;:&quot;Companies&quot;,&quot;topics&quot;:&quot;Topics&quot;,&quot;concepts&quot;:&quot;Concepts&quot;},&quot;categories&quot;:{&quot;0&quot;:{&quot;term_id&quot;:2,&quot;name&quot;:&quot;About&quot;,&quot;slug&quot;:&quot;about&quot;,&quot;term_group&quot;:0,&quot;term_taxonomy_id&quot;:2,&quot;taxonomy&quot;:&quot;category&quot;,&quot;description&quot;:&quot;&quot;,&quot;parent&quot;:0,&quot;count&quot;:5,&quot;filter&quot;:&quot;raw&quot;},&quot;2&quot;:{&quot;term_id&quot;:3,&quot;name&quot;:&quot;Announcements&quot;,&quot;slug&quot;:&quot;announcements&quot;,&quot;term_group&quot;:0,&quot;term_taxonomy_id&quot;:3,&quot;taxonomy&quot;:&quot;category&quot;,&quot;description&quot;:&quot;&quot;,&quot;parent&quot;:0,&quot;count&quot;:19,&quot;filter&quot;:&quot;raw&quot;},&quot;3&quot;:{&quot;term_id&quot;:4,&quot;name&quot;:&quot;Articles&quot;,&quot;slug&quot;:&quot;articles&quot;,&quot;term_group&quot;:0,&quot;term_taxonomy_id&quot;:4,&quot;taxonomy&quot;:&quot;category&quot;,&quot;description&quot;:&quot;&quot;,&quot;parent&quot;:0,&quot;count&quot;:594,&quot;filter&quot;:&quot;raw&quot;},&quot;4&quot;:{&quot;term_id&quot;:720,&quot;name&quot;:&quot;ArticlesNL&quot;,&quot;slug&quot;:&quot;articlesnl&quot;,&quot;term_group&quot;:0,&quot;term_taxonomy_id&quot;:720,&quot;taxonomy&quot;:&quot;category&quot;,&quot;description&quot;:&quot;&quot;,&quot;parent&quot;:0,&quot;count&quot;:3,&quot;filter&quot;:&quot;raw&quot;},&quot;5&quot;:{&quot;term_id&quot;:5,&quot;name&quot;:&quot;Daily Update&quot;,&quot;slug&quot;:&quot;daily-email&quot;,&quot;term_group&quot;:0,&quot;term_taxonomy_id&quot;:5,&quot;taxonomy&quot;:&quot;category&quot;,&quot;description&quot;:&quot;Archive of Daily Emails for Stratechery Members &quot;,&quot;parent&quot;:0,&quot;count&quot;:1798,&quot;filter&quot;:&quot;raw&quot;},&quot;6&quot;:{&quot;term_id&quot;:6,&quot;name&quot;:&quot;Daily Update Excerpts&quot;,&quot;slug&quot;:&quot;daily-update-excerpts&quot;</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;PARTIAL_CONTEXT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.5733,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 1.0,
+  &quot;auth_marker_penalty&quot;: 0.0,
+  &quot;not_found_marker_penalty&quot;: 0.3333,
+  &quot;comment_body_relevance&quot;: 0.45,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.3333
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">Reddit thread</div><span class="badge good">IMPROVED</span></div><h2>https://www.reddit.com/r/MachineLearning/comments/1c3j5x1/d_what_are_you_working_on_this_week/</h2><div class="meta">direct_usable=False / hard_usable=True / duration=19819ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">FAIL / HTTP Error 403: Blocked</div><pre></pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / jina_reader_fetch / PARTIAL_CONTEXT_LIFT / score=0.6148</div><pre>Title: 
+
+URL Source: http://www.reddit.com/r/MachineLearning/comments/1c3j5x1/d_what_are_you_working_on_this_week.json
+
+Warning: Target URL returned error 403: Forbidden
+
+Markdown Content:
+You&#x27;ve been blocked by network security.
+
+To continue, log in to your Reddit account or use your developer token
+
+If you think you&#x27;ve been blocked by mistake, file a ticket below and we&#x27;ll look into it.
+
+[Log in](https://www.reddit.com/login/)[File a ticket](https://support.reddithelp.com/hc/en-us/requests/new?ticket_form_id=21879292693140)
+</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;PARTIAL_CONTEXT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.6148,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.75,
+  &quot;auth_marker_penalty&quot;: 0.0909,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.5,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.0
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">LinkedIn pulse/article style URL</div><span class="badge good">IMPROVED</span></div><h2>https://www.linkedin.com/pulse/future-ai-enterprise-software-example-post/</h2><div class="meta">direct_usable=False / hard_usable=True / duration=11723ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=12000</div><pre>&lt;!DOCTYPE html&gt;
+
+    
+    
+    
+    
+    
+    &lt;html class=&quot;bg-color-background-canvas&quot; lang=&quot;en&quot;&gt;
+      &lt;head&gt;
+        &lt;meta name=&quot;pageKey&quot; content=&quot;d_klp_home&quot;&gt;
+          
+    &lt;meta name=&quot;robots&quot; content=&quot;max-image-preview:large, noarchive&quot;&gt;
+    &lt;meta name=&quot;bingbot&quot; content=&quot;max-image-preview:large, noarchive&quot;&gt;
+  
+&lt;!----&gt;&lt;!----&gt;        &lt;meta name=&quot;locale&quot; content=&quot;en_US&quot;&gt;
+&lt;!----&gt;        &lt;meta id=&quot;config&quot; data-app-version=&quot;0.0.1536&quot; data-call-tree-id=&quot;AAZQVQP201S9ZgNuY/vyeg==&quot; data-multiproduct-name=&quot;directory-ssr-frontend&quot; data-service-name=&quot;directory-ssr-frontend&quot; data-browser-id=&quot;f57ba8f7-6282-428e-8216-334081d75550&quot; data-is-bot=&quot;false&quot; data-enable-page-view-heartbeat-tracking data-page-instance=&quot;urn:li:page:d_klp_home;aHODeahIR22cGJnlfuGgQQ==&quot; data-disable-jsbeacon-pagekey-suffix=&quot;false&quot; data-member-id=&quot;0&quot; data-should-use-full-url-in-pve-path=&quot;true&quot; data-dna-member-lix-treatment=&quot;control&quot; data-human-member-lix-treatment=&quot;control&quot; data-dfp-member-lix-treatment=&quot;control&quot; data-sync-apfc-headers-lix-treatment=&quot;control&quot; data-sync-apfc-cb-lix-treatment=&quot;control&quot; data-recaptcha-v3-integration-lix-value=&quot;control&quot; data-network-interceptor-lix-value=&quot;control&quot; data-is-epd-audit-event-enab</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">AUTH_OR_ACCESS_REQUIRED / curl_cffi_fetch / CLEAR_CONTENT_LIFT / score=0.5775</div><pre>LinkedIn
+LinkedIn
+svg{display:block;margin:auto}li-icon[type$=-icon]{width:24px;height:24px}li-icon[type$=-icon][size=small]{width:16px;height:16px}li-icon[type$=-icon]&gt;svg{vertical-align:top}li-icon[type^=nav-]{width:32px!important;height:32px!important}li-icon .inactive-item,li-icon .large-icon{fill:currentColor}li-icon .active-item,li-icon .small-icon{fill:currentColor;visibility:hidden}li-icon[size=small] .inactive-item,li-icon[size=small] .large-icon,li-icon[type^=nav-][active] .inactive-item,li-icon[type^=nav-][active] .large-icon{visibility:hidden}li-icon[size=small] .active-item,li-icon[size=small] .small-icon,li-icon[type^=nav-][active] .active-item,li-icon[type^=nav-][active] .small-icon{visibility:visible}li-icon[type^=app-]{width:40px!important;height:40px!important}li-icon[type=loader]{fill-opacity:1;stroke-opacity:1;fill:transparent;stroke:transparent}li-icon[type=loader][size=small]{fill-opacity:0;stroke-opacity:0;fill:currentColor;stroke:currentColor}li-icon .color-icon,li-icon[color] .solid-icon{display:none}li-icon[color] .color-icon{display:block}li-icon[type^=large-],li-icon[type^=large-][size=small]{width:48px!important;height:48px!important}[dir=rtl] li-icon[t</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;CLEAR_CONTENT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.5775,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.5,
+  &quot;auth_marker_penalty&quot;: 0.0,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.7,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.25
+}</pre></details></section><section class="card"><div class="top"><div class="eyebrow">StackOverflow question</div><span class="badge good">IMPROVED</span></div><h2>https://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags</h2><div class="meta">direct_usable=False / hard_usable=True / duration=6673ms</div><div class="grid"><div class="panel"><h3>기본 fetch</h3><div class="summary">OK / status 200 / html_like=True / len=12000</div><pre>
+&lt;!DOCTYPE html&gt;
+
+
+    &lt;html itemscope itemtype=&quot;https://schema.org/QAPage&quot;  class=&quot;html__responsive &quot; lang=&quot;en&quot;&gt;
+
+        &lt;head&gt;
+            
+            &lt;title&gt;html - RegEx match open tags except XHTML self-contained tags - Stack Overflow&lt;/title&gt;
+            
+            &lt;script src=&quot;https://cdn.cookielaw.org/scripttemplates/gpp.stub.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.cookielaw.org/scripttemplates/otSDKStub.js&quot; charset=&quot;UTF-8&quot; data-document-language=&quot;true&quot; data-domain-script=&quot;c3d9f1e3-55f3-4eba-b268-46cee4c6789c&quot;&gt;&lt;/script&gt;
+    &lt;script type=&quot;text/javascript&quot;&gt;
+        function OptanonWrapper() { }
+    &lt;/script&gt;
+
+&lt;link rel=&quot;icon&quot; sizes=&quot;32x32&quot; href=&quot;https://stackoverflow.com/Content/Sites/stackoverflow/Img/favicon.ico?v=562fb39d93c8&quot;&gt;
+
+    &lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;https://stackoverflow.com/Content/Sites/stackoverflow/Img/favicon.svg?v=916c1b91e14c&quot;&gt;
+
+&lt;link rel=&quot;apple-touch-icon&quot; href=&quot;https://stackoverflow.com/Content/Sites/stackoverflow/Img/apple-touch-icon.png?v=9168b8ec82a5&quot;&gt;
+&lt;link rel=&quot;image_src&quot; href=&quot;https://stackoverflow.com/Content/Sites/stackoverflow/Img/apple-touch-icon.png?v=9168b8ec82a5&quot;&gt; 
+    &lt;link rel=&quot;search&quot; type=&quot;application/opensearchdesc</pre></div><div class="panel hard"><h3>hard fetch</h3><div class="summary">OK / jina_reader_fetch / CLEAR_CONTENT_LIFT / score=0.6392</div><pre>Title: RegEx match open tags except XHTML self-contained tags
+URL Source: http://stackprinter.appspot.com/export?format=HTML&amp;service=stackoverflow&amp;question=1732348&amp;printer=false
+Markdown Content:
+[ https://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags ]
+[+4395] [2009-11-13 23:04:30] bobince [![Image 1](https://stackprinter.appspot.com/images/blackflag.png)ACCEPTED]
+You can&#x27;t parse [X]HTML with regex. Because HTML can&#x27;t be parsed by regex. Regex is not a tool that can be used to correctly parse HTML. As I have answered in HTML-and-regex questions here so many times before, the use of regex will not allow you to consume HTML. Regular expressions are a tool that is insufficiently sophisticated to understand the constructs employed by HTML. HTML is not a regular language and hence cannot be parsed by regular expressions. Regex queries are not equipped to break down HTML into its meaningful parts. so many times but it is not getting to me. Even enhanced irregular regular expressions as used by Perl are not up to the task of parsing HTML. You will never make me crack. HTML is a language of sufficient complexity that it cannot be parsed by regu</pre></div></div><details><summary>fidelity</summary><pre>{
+  &quot;lift_category&quot;: &quot;CLEAR_CONTENT_LIFT&quot;,
+  &quot;fidelity_score&quot;: 0.6392,
+  &quot;target_title_match&quot;: 1.0,
+  &quot;article_body_density&quot;: 0.4648,
+  &quot;auth_marker_penalty&quot;: 0.0,
+  &quot;not_found_marker_penalty&quot;: 0.0,
+  &quot;comment_body_relevance&quot;: 0.9,
+  &quot;duplicate_boilerplate_ratio&quot;: 0.0469
+}</pre></details></section></div></body></html>
